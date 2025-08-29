@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+       
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>🎉 Yay! You Said Yes! 🎉</title>
+        <link rel="stylesheet" href="./yes_style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </head> 
+    <body>
+        <div class="confetti-container"></div>
+        <div class="container">
+            <div class="celebration-section">
+                <h1 class="header_text">
+                    <i class="fas fa-heart celebrate"></i>
+                    YAAAAY! 
+                    <i class="fas fa-heart celebrate"></i>
+                </h1>
+                <h2 class="subtitle">You just made my day! 🥰</h2>
+                <p class="message">Let's choose our perfect date spot in Jamshedpur! ✨</p>
+            </div>
+            <div class="gif_container">
+                <div class="gif_frame">
+                    <img src="https://media0.giphy.com/media/T86i6yDyOYz7J6dPhf/giphy.gif" alt="Celebration gif">
+                </div>
+            </div>
+            
+            <!-- Date Location Options -->
+            <div class="location-selection">
+                <h3>🏙️ Choose Our Date Location:</h3>
+                <div class="locations-grid">
+                    <div class="location-card" onclick="selectLocation('Chandil Dam')">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=250&fit=crop&crop=center" alt="Chandil Dam">
+                        <h4>Chandil Dam</h4>
+                        <p>Scenic water views & nature 🌊</p>
+                    </div>
+                    
+                    <div class="location-card" onclick="selectLocation('Tata Steel Zoological Park')">
+                        <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400&h=250&fit=crop&crop=center" alt="Tata Steel Zoo">
+                        <h4>Tata Steel Zoological Park</h4>
+                        <p>Fun wildlife adventure 🦁</p>
+                    </div>
+                    
+                    <div class="location-card" onclick="selectLocation('City Centre Mall')">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=250&fit=crop&crop=center" alt="City Centre Mall">
+                        <h4>City Centre Mall</h4>
+                        <p>Shopping & coffee date ☕</p>
+                    </div>
+                    
+                    <div class="location-card" onclick="selectLocation('Dimna Lake')">
+                        <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&h=250&fit=crop&crop=center" alt="Dimna Lake">
+                        <h4>Dimna Lake</h4>
+                        <p>Peaceful lakeside moment 🌊</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="whatsapp-section">
+                <button class="whatsapp-btn" onclick="contactWhatsApp()">
+                    <i class="fab fa-whatsapp"></i>
+                    Let's Chat on WhatsApp! 💬
+                </button>
+                <p class="contact-note">Click above to continue our conversation! �</p>
+            </div>
+        </div>
+        
+        <script>
+            // Your WhatsApp number (replace with your actual number)
+            const whatsappNumber = "916203395808"; // Your WhatsApp number (with country code, no + sign)
+            let selectedLocation = "";
+            
+            function selectLocation(location) {
+                selectedLocation = location;
+                // Remove previous selections
+                document.querySelectorAll('.location-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                // Add selection to clicked card
+                event.currentTarget.classList.add('selected');
+                
+                // Show confirmation
+                const message = document.createElement('div');
+                message.className = 'selection-message';
+                message.innerHTML = `Perfect choice! ${location} it is! 💕`;
+                document.body.appendChild(message);
+                
+                setTimeout(() => {
+                    if (message.parentNode) {
+                        message.parentNode.removeChild(message);
+                    }
+                }, 2000);
+            }
+            
+            function contactWhatsApp() {
+                let message = "Hi! I said YES to your date proposal! 😍💕";
+                
+                if (selectedLocation) {
+                    message += ` I'd love to go to ${selectedLocation}! When should we meet? 🥰`;
+                } else {
+                    message += " I'm excited to plan our date together! 🥰";
+                }
+                
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+            
+            // Create celebration confetti
+            function createCelebrationConfetti() {
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'celebration-confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.innerHTML = ['🎉', '💕', '✨', '🥰', '💖', '🌟', '💫', '🎊'][Math.floor(Math.random() * 8)];
+                    document.querySelector('.confetti-container').appendChild(confetti);
+                }
+            }
+            
+            // Start confetti when page loads
+            window.addEventListener('load', () => {
+                createCelebrationConfetti();
+                
+                // Add continuous heart rain
+                setInterval(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'falling-heart';
+                    heart.innerHTML = '💕';
+                    heart.style.left = Math.random() * 100 + '%';
+                    document.querySelector('.confetti-container').appendChild(heart);
+                    
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, 4000);
+                }, 500);
+            });
+        </script>
+    </body> 
+</html>
