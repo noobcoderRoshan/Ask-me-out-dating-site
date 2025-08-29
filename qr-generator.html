@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - Ask Her Out</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .qr-section {
+            margin-bottom: 40px;
+            text-align: center;
+            padding: 20px;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .qr-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .qr-section p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        .generate-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin: 10px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .qr-display {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 2px dashed #667eea;
+        }
+
+        .download-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .download-btn:hover {
+            background: #218838;
+        }
+
+        .instructions {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .instructions h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 5px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💕 QR Code Generator 💕</h1>
+        
+        <div class="qr-section">
+            <h2>🎯 Main Proposal Page</h2>
+            <p>Generate QR code for your main "Ask Her Out" page</p>
+            <input type="text" id="mainUrl" class="url-input" placeholder="Enter your GitHub Pages URL (e.g., https://yourusername.github.io/Ask-Her-Out-main/)">
+            <br>
+            <button class="generate-btn" onclick="generateQR('mainUrl', 'mainQR')">Generate Main Page QR</button>
+            <div id="mainQR" class="qr-display" style="display: none;">
+                <h4>Main Page QR Code:</h4>
+                <div id="mainQRCode"></div>
+                <button class="download-btn" onclick="downloadQR('mainQRCode', 'ask-her-out-main.png')">Download QR Code</button>
+            </div>
+        </div>
+
+        <div class="qr-section">
+            <h2>🎉 Yes Page</h2>
+            <p>Generate QR code for the celebration page</p>
+            <input type="text" id="yesUrl" class="url-input" placeholder="Enter your yes.html URL (e.g., https://yourusername.github.io/Ask-Her-Out-main/yes.html)">
+            <br>
+            <button class="generate-btn" onclick="generateQR('yesUrl', 'yesQR')">Generate Yes Page QR</button>
+            <div id="yesQR" class="qr-display" style="display: none;">
+                <h4>Yes Page QR Code:</h4>
+                <div id="yesQRCode"></div>
+                <button class="download-btn" onclick="downloadQR('yesQRCode', 'ask-her-out-yes.png')">Download QR Code</button>
+            </div>
+        </div>
+
+        <div class="qr-section">
+            <h2>📱 WhatsApp Direct</h2>
+            <p>Generate QR code for direct WhatsApp contact</p>
+            <input type="text" id="whatsappUrl" class="url-input" value="https://wa.me/916203395808?text=Hi!%20I%20saw%20your%20proposal%20and%20wanted%20to%20chat!%20😊" readonly>
+            <br>
+            <button class="generate-btn" onclick="generateQR('whatsappUrl', 'whatsappQR')">Generate WhatsApp QR</button>
+            <div id="whatsappQR" class="qr-display" style="display: none;">
+                <h4>WhatsApp QR Code:</h4>
+                <div id="whatsappQRCode"></div>
+                <button class="download-btn" onclick="downloadQR('whatsappQRCode', 'whatsapp-contact.png')">Download QR Code</button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 How to Use:</h3>
+            <ol>
+                <li><strong>Upload to GitHub:</strong> First, upload your project files to a GitHub repository</li>
+                <li><strong>Enable GitHub Pages:</strong> Go to Settings → Pages → Deploy from branch (main)</li>
+                <li><strong>Get Your URL:</strong> Your site will be available at: https://yourusername.github.io/repository-name/</li>
+                <li><strong>Generate QR Codes:</strong> Enter your URLs above and click generate</li>
+                <li><strong>Download & Share:</strong> Download the QR codes and share them anywhere!</li>
+                <li><strong>Print & Use:</strong> Print QR codes on cards, posters, or share digitally</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    
+    <script>
+        function generateQR(inputId, displayId) {
+            const url = document.getElementById(inputId).value;
+            const qrDisplay = document.getElementById(displayId);
+            const qrContainer = qrDisplay.querySelector('div[id*="QRCode"]');
+            
+            if (!url) {
+                alert('Please enter a URL first!');
+                return;
+            }
+
+            // Clear previous QR code
+            qrContainer.innerHTML = '';
+            
+            // Generate new QR code
+            QRCode.toCanvas(qrContainer, url, {
+                width: 256,
+                height: 256,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                margin: 2,
+                errorCorrectionLevel: 'M'
+            }, function (error, canvas) {
+                if (error) {
+                    console.error(error);
+                    alert('Error generating QR code!');
+                    return;
+                }
+                
+                // Show the QR display section
+                qrDisplay.style.display = 'block';
+                
+                // Add some styling to the canvas
+                canvas.style.border = '2px solid #667eea';
+                canvas.style.borderRadius = '10px';
+                canvas.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+            });
+        }
+
+        function downloadQR(qrCodeId, filename) {
+            const canvas = document.querySelector(`#${qrCodeId} canvas`);
+            if (!canvas) {
+                alert('No QR code to download!');
+                return;
+            }
+
+            // Create download link
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Auto-fill live URLs when page loads
+        window.addEventListener('load', function() {
+            // Pre-fill with your actual live URLs
+            document.getElementById('mainUrl').value = 'https://noobcoderroshan.github.io/Ask-me-out-dating-site/';
+            document.getElementById('yesUrl').value = 'https://noobcoderroshan.github.io/Ask-me-out-dating-site/yes.html';
+        });
+    </script>
+</body>
+</html>
